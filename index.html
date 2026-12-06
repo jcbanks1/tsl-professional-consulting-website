@@ -1500,6 +1500,52 @@
     .cal-modal__inner { padding: 1.5rem 1rem 1rem; }
     .cal-modal__panel { width: 98%; }
   }
+
+  /* ─── PROPOSAL 12/2026: photos (hero portrait + In the Room) ─── */
+  .hero__portrait { position:absolute; top:0; right:0; bottom:0; width:min(46vw,720px); z-index:1; pointer-events:none; }
+  .hero__portrait img { width:100%; height:100%; object-fit:cover; object-position:50% 18%; filter:saturate(0.85) contrast(1.04) brightness(0.92);
+    -webkit-mask-image:linear-gradient(to right, transparent 0%, rgba(0,0,0,0.08) 15%, rgba(0,0,0,0.35) 32%, rgba(0,0,0,0.75) 52%, #000 72%);
+            mask-image:linear-gradient(to right, transparent 0%, rgba(0,0,0,0.08) 15%, rgba(0,0,0,0.35) 32%, rgba(0,0,0,0.75) 52%, #000 72%); }
+  @media (max-width: 1100px) { .hero__portrait { width:42vw; opacity:0.55; } }
+  @media (max-width: 760px)  { .hero__portrait { display:none; } }
+
+  .room { background:var(--ink); padding:7rem 0 6rem; border-bottom:1px solid var(--rule-light); }
+  .room__head { max-width:640px; margin-bottom:3.5rem; }
+  .room__headline { font-family:var(--serif-display); font-weight:300; font-size:clamp(2.2rem,4.2vw,3.4rem); line-height:1.12; color:var(--cream); }
+  .room__headline em { color:var(--gold-light); font-style:italic; }
+  .room__grid { display:grid; grid-template-columns:1.85fr 1fr; grid-template-rows:1fr 1fr; gap:1.1rem; }
+  .room__tile { position:relative; overflow:hidden; border:1px solid var(--rule-light); background:var(--ink-mid); margin:0; }
+  .room__tile--wide { grid-row:1 / span 2; min-height:460px; }
+  .room__tile img { width:100%; height:100%; object-fit:cover; display:block; transition:transform 1.2s cubic-bezier(0.25,0.46,0.45,0.94); }
+  .room__tile:hover img { transform:scale(1.03); }
+  .room__tile figcaption { position:absolute; left:0; right:0; bottom:0; padding:2.2rem 1.4rem 1.1rem; background:linear-gradient(to top, rgba(11,21,32,0.92), rgba(11,21,32,0)); font-family:var(--sans); font-size:0.66rem; font-weight:300; letter-spacing:0.2em; text-transform:uppercase; color:var(--cream); }
+  .room__tile figcaption span { color:var(--gold-light); margin-right:0.6rem; }
+  .room__logos { margin-top:4rem; padding-top:2.2rem; border-top:1px solid var(--rule-light); }
+  .room__logos-label { font-family:var(--sans); font-size:0.62rem; font-weight:300; letter-spacing:0.22em; text-transform:uppercase; color:var(--mist); margin-bottom:1.6rem; display:block; }
+  .room__logos-row { display:grid; grid-template-columns:repeat(5,1fr); gap:1rem; }
+  .room__logo { height:72px; display:flex; align-items:center; justify-content:center; border:1px dashed var(--rule); font-family:var(--sans); font-size:0.62rem; letter-spacing:0.14em; text-transform:uppercase; color:rgba(138,155,172,0.7); }
+  .room__logo img { max-height:44px; max-width:80%; filter:grayscale(1) brightness(1.6); opacity:0.75; }
+  @media (max-width: 860px) { .room__grid { grid-template-columns:1fr; grid-template-rows:auto; } .room__tile--wide { grid-row:auto; min-height:0; aspect-ratio:3/2; } .room__tile:not(.room__tile--wide) { aspect-ratio:3/2; } .room__logos-row { grid-template-columns:repeat(2,1fr); } }
+
+  /* ─── PROPOSAL 12/2026: framework portrait + photo beside inquiry form ─── */
+  .framework { position:relative; overflow:hidden; }
+  .framework > .container { position:relative; z-index:1; }
+  .framework__portrait { position:absolute; top:0; right:0; width:min(44vw,640px); height:620px; z-index:0; pointer-events:none; }
+  .framework__portrait img { width:100%; height:100%; object-fit:cover; object-position:50% 22%; filter:saturate(0.8) brightness(0.8);
+    -webkit-mask-image:linear-gradient(to right, transparent 0%, rgba(0,0,0,.25) 25%, rgba(0,0,0,.7) 55%, #000 78%), linear-gradient(to bottom, #000 38%, transparent 82%);
+    -webkit-mask-composite:source-in;
+    mask-image:linear-gradient(to right, transparent 0%, rgba(0,0,0,.25) 25%, rgba(0,0,0,.7) 55%, #000 78%), linear-gradient(to bottom, #000 38%, transparent 82%);
+    mask-composite:intersect; opacity:.75; }
+  @media (max-width: 1100px) { .framework__portrait { opacity:.45; } }
+  @media (max-width: 760px)  { .framework__portrait { display:none; } }
+
+  .cta-face { width:132px; height:132px; border-radius:50%; object-fit:cover; object-position:50% 35%; border:2px solid var(--gold); padding:4px; background:var(--ink-mid); margin:0 auto 2rem; display:block; }
+  .framework__phase { grid-template-columns:120px 1fr 132px; }
+  .framework__phase-symbol { border-left:1px solid var(--rule-light); display:flex; align-items:center; justify-content:center; color:var(--gold); }
+  .framework__phase-symbol svg { width:52px; height:52px; opacity:.85; transition:opacity var(--transition); }
+  .framework__phase:hover .framework__phase-symbol svg { opacity:1; }
+  .framework__portrait--art img { filter:none; opacity:.9; }
+  @media (max-width: 960px) { .framework__phase { grid-template-columns:80px 1fr; } .framework__phase-symbol { display:none; } }
 </style>
   <script src="js/attribution.js"></script>
 </head>
@@ -1545,6 +1591,7 @@
 <!-- ─── HERO ───────────────────────────────────── -->
 <section class="hero" id="top">
   <div class="hero__bg"></div>
+  <div class="hero__portrait" aria-hidden="true"><img src="assets/images/jc-suit-navy.jpg" alt=""></div>
   <div class="hero__grain"></div>
   <div class="hero__inner">
     <span class="hero__eyebrow">A Private Advisory Practice</span>
@@ -1592,6 +1639,31 @@
     <p class="statement__attr">The Scalable Leader™</p>
   </div>
 </div>
+
+<!-- ─── IN THE ROOM (proposal 12/2026) ───────── -->
+<section class="room" id="room">
+  <div class="container">
+    <div class="room__head">
+      <span class="section-eyebrow reveal">In the Room</span>
+      <h2 class="room__headline reveal reveal-delay-1">Counsel that has been<br><em>in the room.</em></h2>
+    </div>
+    <div class="room__grid">
+      <figure class="room__tile room__tile--wide reveal">
+        <img src="assets/images/stage-panel.jpg" alt="J.C. Banks speaking on a leadership panel" loading="lazy" style="object-position:58% 60%">
+        <figcaption><span>On Stage</span>Leadership panel</figcaption>
+      </figure>
+      <figure class="room__tile reveal reveal-delay-1">
+        <img src="assets/images/jc-team.jpg" alt="J.C. Banks with the team he built" loading="lazy" style="object-position:50% 40%">
+        <figcaption><span>Built</span>The team behind the work</figcaption>
+      </figure>
+      <figure class="room__tile reveal reveal-delay-2">
+        <img src="assets/images/jc-partner.jpg" alt="J.C. Banks with a partner" loading="lazy" style="object-position:50% 30%">
+        <figcaption><span>Partnered</span>Side by side with leaders</figcaption>
+      </figure>
+    </div>
+    <!-- Rooms & Stages logo row goes here once J.C. supplies venue logos (styles .room__logos* are kept above) -->
+  </div>
+</section>
 
 <!-- ─── THE PROBLEM ───────────────────────────── -->
 <section class="problem" id="forwhom">
@@ -1677,6 +1749,7 @@
 
 <!-- ─── FIVE PHASE FRAMEWORK ──────────────────── -->
 <section class="framework" id="framework">
+  <div class="framework__portrait framework__portrait--art" aria-hidden="true"><img src="assets/images/framework-spiral.svg" alt="" loading="lazy"></div>
   <div class="container">
     <span class="section-eyebrow reveal">The Framework</span>
     <h2 class="section-headline reveal reveal-delay-1">
@@ -1701,6 +1774,7 @@
             <p class="framework__output-text">Prioritized roadmap & organizational baseline</p>
           </div>
         </div>
+        <div class="framework__phase-symbol"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="20" r="13"/><path d="M29.5 29.5 42 42" stroke-width="2"/><path d="M14 25v-4M19 25v-8M24 25v-6" /><path d="M12 26h14" opacity=".5"/></svg></div>
       </div>
       <div class="framework__phase">
         <div class="framework__phase-num">
@@ -1717,6 +1791,7 @@
             <p class="framework__output-text">Organizational blueprint & scaling framework</p>
           </div>
         </div>
+        <div class="framework__phase-symbol"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 40V10l30 30z"/><path d="M14 34V24.5L23.5 34z" opacity=".7"/><path d="M8 44h34" opacity=".5"/><path d="M12 44v-2M17 44v-2M22 44v-2M27 44v-2M32 44v-2M37 44v-2" opacity=".5"/><path d="M38 6l4 4-14 14-5 1 1-5z"/></svg></div>
       </div>
       <div class="framework__phase">
         <div class="framework__phase-num">
@@ -1733,6 +1808,7 @@
             <p class="framework__output-text">Operational systems & accountability architecture</p>
           </div>
         </div>
+        <div class="framework__phase-symbol"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="34" width="12" height="7"/><rect x="18" y="34" width="12" height="7"/><rect x="31" y="34" width="12" height="7"/><rect x="11" y="26" width="12" height="7"/><rect x="24" y="26" width="12" height="7"/><rect x="18" y="18" width="12" height="7"/><path d="M24 4v8M20 8l4-4 4 4" opacity=".6"/></svg></div>
       </div>
       <div class="framework__phase">
         <div class="framework__phase-num">
@@ -1749,6 +1825,7 @@
             <p class="framework__output-text">Predictable execution rhythm</p>
           </div>
         </div>
+        <div class="framework__phase-symbol"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42V27A18 18 0 0 1 42 27V42"/><path d="M13 42V27A11 11 0 0 1 35 27V42"/><path d="M33.0 20.7L38.7 16.7 M29.5 17.5L33.0 11.4 M18.5 17.5L15.0 11.4 M15.0 20.7L9.3 16.7" opacity=".55"/><path d="M22.5 16.1L20.6 9.3L27.4 9.3L25.5 16.1Z" fill="currentColor" fill-opacity=".35"/><path d="M3 42h42"/></svg></div>
       </div>
       <div class="framework__phase">
         <div class="framework__phase-num">
@@ -1765,6 +1842,7 @@
             <p class="framework__output-text">Durable growth engine & enterprise alignment</p>
           </div>
         </div>
+        <div class="framework__phase-symbol"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42h36" opacity=".5"/><rect x="9" y="32" width="6" height="10"/><rect x="19" y="25" width="6" height="17"/><rect x="29" y="17" width="6" height="25"/><path d="M8 24 34 7"/><path d="M27 6h8v8"/></svg></div>
       </div>
     </div>
   </div>
@@ -1960,6 +2038,7 @@
 <!-- ─── CTA ───────────────────────────────────── -->
 <section class="cta-section" id="intro">
   <div class="container">
+    <img class="cta-face reveal" src="assets/images/jc-headshot-round.jpg" alt="J.C. Banks" loading="lazy">
     <span class="cta-section__eyebrow reveal">The Introduction</span>
     <h2 class="cta-section__headline reveal reveal-delay-1">
       Reserve a<br><em>private</em> consultation.
