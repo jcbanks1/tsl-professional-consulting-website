@@ -1546,6 +1546,13 @@
   .framework__phase:hover .framework__phase-symbol svg { opacity:1; }
   .framework__portrait--art img { filter:none; opacity:.9; }
   @media (max-width: 960px) { .framework__phase { grid-template-columns:80px 1fr; } .framework__phase-symbol { display:none; } }
+  /* ─── Photo backgrounds (12/06 brand review) ─── */
+  .statement { background: linear-gradient(rgba(28,45,62,.82),rgba(28,45,62,.82)), url(assets/images/bg-skyline.jpg) center 60% / cover; padding: 7rem 0; }
+  .photo-band { height: 380px; background: url(assets/images/team-band.jpg) center 40% / cover; position: relative; }
+  .photo-band::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(245,240,232,0), rgba(11,21,32,.25) 60%, rgba(11,21,32,.85)); }
+  .difference { background: linear-gradient(rgba(245,240,232,.86),rgba(245,240,232,.90)), url(assets/images/bg-loft-soft.jpg) center / cover; }
+  .cta-section { background: linear-gradient(rgba(28,45,62,.88),rgba(28,45,62,.93)), url(assets/images/bg-handshake.jpg) center / cover; }
+  @media (max-width: 960px) { .statement { padding: 4.5rem 0; } .photo-band { height: 220px; } }
 </style>
   <script src="js/attribution.js"></script>
 </head>
@@ -1699,6 +1706,8 @@
     </div>
   </div>
 </section>
+
+<div class="photo-band" role="img" aria-label="A leadership team in a working session"></div>
 
 <!-- ─── PRACTICE / WHAT WE DO ─────────────────── -->
 <section class="practice" id="practice">
