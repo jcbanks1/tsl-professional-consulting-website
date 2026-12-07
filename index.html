@@ -1553,6 +1553,20 @@
   .difference { background: linear-gradient(rgba(245,240,232,.86),rgba(245,240,232,.90)), url(assets/images/bg-loft-soft.jpg) center / cover; }
   .cta-section { background: linear-gradient(rgba(28,45,62,.88),rgba(28,45,62,.93)), url(assets/images/bg-handshake.jpg) center / cover; }
   @media (max-width: 960px) { .statement { padding: 4.5rem 0; } .photo-band { height: 220px; } }
+
+/* ─── Numbers band (12/06) ─── */
+.stats{margin-top:3.5rem;background:var(--ink-mid);border:1px solid var(--rule);display:flex;align-items:stretch;justify-content:space-between;padding:3rem 2.5rem;position:relative}
+.stats::before{content:'';position:absolute;left:2.5rem;right:2.5rem;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.7}
+.stats__item{flex:1;text-align:center;padding:0 1rem}
+.stats__icon{color:var(--gold);width:40px;height:40px;margin:0 auto 1.1rem;opacity:.85}
+.stats__icon svg{width:100%;height:100%}
+.stats__num{font-family:var(--serif-display);font-weight:300;font-size:clamp(3rem,5.5vw,4.6rem);line-height:1;color:var(--gold-light)}
+.stats__label{margin-top:.9rem;font-family:var(--sans);font-size:.7rem;font-weight:400;letter-spacing:.2em;text-transform:uppercase;color:var(--cream)}
+.stats__sub{margin-top:.45rem;font-family:var(--serif-display);font-style:italic;font-size:1rem;color:var(--mist)}
+.stats__sep{align-self:stretch;color:var(--gold);width:18px;flex:none;display:flex;flex-direction:column;align-items:center;gap:.6rem;opacity:.8}
+.stats__sep::before,.stats__sep::after{content:'';flex:1;width:1px;background:linear-gradient(var(--rule-light),var(--gold),var(--rule-light))}
+.stats__sep svg{width:18px;height:18px;flex:none}
+@media (max-width: 760px) { .stats { flex-direction: column; padding: 2.5rem 1.5rem; gap: 1.8rem; } .stats__sep { flex-direction: row; width: auto; height: 18px; align-self: center; } .stats__sep::before, .stats__sep::after { flex: none; width: 60px; height: 1px; background: linear-gradient(90deg, var(--rule-light), var(--gold), var(--rule-light)); } }
 </style>
   <script src="js/attribution.js"></script>
 </head>
@@ -1668,7 +1682,7 @@
         <figcaption><span>Partnered</span>Side by side with leaders</figcaption>
       </figure>
     </div>
-    <!-- Rooms & Stages logo row goes here once J.C. supplies venue logos (styles .room__logos* are kept above) -->
+    <div class="stats reveal" role="group" aria-label="By the numbers"><div class="stats__item"><div class="stats__icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6h20M14 42h20"/><path d="M16 6c0 9 8 12 8 18s-8 9-8 18M32 6c0 9-8 12-8 18s8 9 8 18"/><path d="M19 38c1.5-3 3.5-4.5 5-4.5s3.5 1.5 5 4.5z" fill="currentColor" stroke="none" opacity=".55"/></svg></div><div class="stats__num"><span class="stats__count" data-to="9" data-since="2017">9</span>+</div><div class="stats__label">Years Advising Leaders</div><div class=stats__sub>Since 2017</div></div><span class="stats__sep" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l4 9-4 9-4-9z" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg></span><div class="stats__item"><div class="stats__icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="15" r="6"/><path d="M13 38c0-7 5-12 11-12s11 5 11 12"/><circle cx="10" cy="19" r="4"/><path d="M3 36c0-5 3-8 7-8"/><circle cx="38" cy="19" r="4"/><path d="M45 36c0-5-3-8-7-8"/></svg></div><div class="stats__num"><span class="stats__count" data-to="84">84</span></div><div class="stats__label">Entrepreneurs &amp; Leaders Advised</div></div><span class="stats__sep" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l4 9-4 9-4-9z" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg></span><div class="stats__item"><div class="stats__icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10h24v15H16l-6 5v-5H6z"/><path d="M34 18h8v15h-4v5l-6-5H20v-4"/><path d="M11 16h14M11 20h9"/></svg></div><div class="stats__num"><span class="stats__count" data-to="1,251">1,251</span></div><div class="stats__label">Sessions with Entrepreneurs &amp; Leaders</div></div></div>
   </div>
 </section>
 
@@ -2505,5 +2519,19 @@
 </script>
 
 <script src="https://link.msgsndr.com/js/form_embed.js" type="text/javascript"></script>
+<script>
+/* Numbers band: years from 2017, count up once on scroll */
+(function(){
+  var els=document.querySelectorAll('.stats__count');
+  els.forEach(function(el){ if(el.dataset.since){ var y=new Date().getFullYear()-(+el.dataset.since); el.dataset.to=String(y); el.textContent=String(y); } });
+  function run(el){ var to=+el.dataset.to.replace(/,/g,''), t0=Date.now(), d=1800;
+    (function step(){ var p=Math.min((Date.now()-t0)/d,1), e=1-Math.pow(1-p,3);
+      el.textContent=Math.round(to*e).toLocaleString('en-US'); if(p<1)setTimeout(step,16); })(); }
+  if(!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  els.forEach(function(el){ el.textContent='0'; });
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ run(e.target); io.unobserve(e.target); } }); },{threshold:.5});
+  els.forEach(function(el){ io.observe(el); });
+})();
+</script>
 </body>
 </html>
