@@ -4,6 +4,7 @@
     { "source": "/landing-page", "destination": "https://grow.thescalableleader.net/pre-coaching", "permanent": false },
     { "source": "/pre-coaching", "destination": "https://grow.thescalableleader.net/pre-coaching", "permanent": false },
     { "source": "/pre-coaching-page", "destination": "https://grow.thescalableleader.net/pre-coaching", "permanent": false },
+    { "source": "/ebook", "destination": "https://grow.thescalableleader.net/ebook", "permanent": false },
     { "source": "/contactpage", "destination": "/contact", "permanent": true },
     { "source": "/contact-us", "destination": "/contact", "permanent": true },
     { "source": "/about", "destination": "/about-us", "permanent": true },
